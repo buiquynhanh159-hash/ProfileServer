@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bùi Quỳnh Anh - Professional Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #fee140 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            cursor: none;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(1);
+            transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
+            z-index: 99999;
+            background: rgba(255, 255, 255, 0.22);
+            mix-blend-mode: screen;
+            backdrop-filter: blur(4px);
+        }
+
+        .custom-cursor.active {
+            transform: translate(-50%, -50%) scale(1.6);
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        .cursor-heart {
+            position: fixed;
+            width: 16px;
+            height: 16px;
+            pointer-events: none;
+            transform: translate(-50%, -50%) rotate(45deg);
+            background: linear-gradient(135deg, #ff6bba, #ffb6e9);
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 0 10px rgba(255, 123, 192, 0.6);
+            opacity: 0.95;
+            z-index: 99998;
+        }
+
+        .cursor-heart::before,
+        .cursor-heart::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: inherit;
+            top: -8px;
+            left: 0;
+        }
+
+        .cursor-heart::after {
+            left: 8px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 60px 50px;
+            text-align: center;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid #667eea;
+            margin: 0 auto 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .position {
+            font-size: 1.2rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: #667eea;
+            margin: 25px auto;
+        }
+
+        .info {
+            margin: 20px 0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .info a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .gift-btn {
+            background: linear-gradient(135deg, #ff9ff3 0%, #ff6b6b 45%, #ffd6e8 100%);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            padding: 16px 42px;
+            border-radius: 999px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin: 25px 0;
+            box-shadow: 0 18px 40px rgba(255, 129, 195, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+            letter-spacing: 0.02em;
+        }
+
+        .gift-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 22px 48px rgba(255, 130, 191, 0.35);
+            filter: brightness(1.05);
+        }
+
+        .gift-btn:active {
+            transform: translateY(-2px) scale(0.98);
+            box-shadow: 0 14px 32px rgba(255, 130, 191, 0.28);
+        }
+
+        .social-links {
+            margin-top: 25px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .message-box {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 243, 249, 0.95));
+            border: 2px solid rgba(255, 128, 196, 0.35);
+            border-radius: 34px;
+            padding: 28px 24px;
+            text-align: left;
+            margin: 24px auto 0;
+            max-width: 460px;
+            box-shadow: 0 18px 45px rgba(255, 163, 213, 0.14);
+            position: relative;
+        }
+
+        .message-box::before {
+            content: '🌸';
+            position: absolute;
+            top: -14px;
+            left: 18px;
+            font-size: 1.5rem;
+        }
+
+        .message-header {
+            font-size: 1.15rem;
+            color: #6d2d92;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: 0.02em;
+        }
+
+        .message-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #404040;
+            font-weight: 600;
+        }
+
+        .message-box input,
+        .message-box textarea {
+            width: 100%;
+            border: 1px solid rgba(255, 138, 192, 0.35);
+            border-radius: 20px;
+            padding: 14px 16px;
+            font-size: 0.98rem;
+            color: #3b3b5f;
+            outline: none;
+            background: rgba(255, 255, 255, 0.98);
+            margin-bottom: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            box-shadow: inset 0 4px 14px rgba(255, 192, 232, 0.35);
+        }
+
+        .message-box input:focus,
+        .message-box textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.14);
+        }
+
+        .message-box textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .message-box .send-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff7eb9, #ff65a3);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 14px 30px rgba(255, 143, 207, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .message-box .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 40px rgba(255, 143, 207, 0.42);
+        }
+
+        .message-status {
+            margin-top: 14px;
+            min-height: 24px;
+            font-size: 0.95rem;
+            color: #6d2d92;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        .message-status.error {
+            color: #d82f6f;
+        }
+
+        .message-status.success {
+            color: #2e8b57;
+        }
+
+        .message-box input::placeholder,
+        .message-box textarea::placeholder {
+            color: #b85f9d;
+            opacity: 0.8;
+        }
+
+        .social-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-attachment: fixed;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 50%);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        .fb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #9c27b0 100%);
+        }
+
+        .fb:hover {
+            transform: translateY(-8px) scale(1.12);
+            box-shadow: 0 15px 45px rgba(102, 126, 234, 0.5), inset 0 1px 10px rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .zalo {
+            background: linear-gradient(135deg, #0084ff 0%, #005ae0 50%, #003da5 100%);
+        }
+
+        .zalo:hover {
+            transform: translateY(-8px) scale(1.12);
+            box-shadow: 0 15px 45px rgba(0, 132, 255, 0.5), inset 0 1px 10px rgba(255, 255, 255, 0.5);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Particles */
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            will-change: transform;
+            z-index: 99999;
+        }
+
+        .ribbon {
+            position: fixed;
+            pointer-events: none;
+            will-change: transform;
+            z-index: 99998;
+        }
+
+        .butterfly {
+            position: fixed;
+            width: 46px;
+            height: 46px;
+            pointer-events: none;
+            transform-origin: center;
+            z-index: 99997;
+        }
+
+        .butterfly .wing {
+            position: absolute;
+            width: 24px;
+            height: 32px;
+            top: 6px;
+            border-radius: 45% 55% 65% 35% / 50% 50% 70% 30%;
+            transform-origin: 50% 20%;
+            animation: flap 0.6s ease-in-out infinite alternate;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(0, 0, 0, 0.18);
+        }
+
+        .butterfly .wing::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 45%;
+            width: 60%;
+            height: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            filter: blur(1px);
+        }
+
+        .butterfly .wing-left {
+            left: 0;
+            transform: rotate(-35deg);
+        }
+
+        .butterfly .wing-right {
+            right: 0;
+            transform: rotate(35deg);
+        }
+
+        .butterfly .body {
+            position: absolute;
+            left: 50%;
+            top: 12px;
+            width: 6px;
+            height: 22px;
+            margin-left: -3px;
+            background: linear-gradient(180deg, #2d2d54 0%, #1c2338 100%);
+            border-radius: 999px;
+            box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.1);
+        }
+
+        .butterfly .body::before,
+        .butterfly .body::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            width: 2px;
+            height: 10px;
+            background: #2d2d54;
+            border-radius: 999px;
+        }
+
+        .butterfly .body::before {
+            left: -3px;
+            transform: rotate(-20deg);
+        }
+
+        .butterfly .body::after {
+            right: -3px;
+            transform: rotate(20deg);
+        }
+
+        @keyframes flap {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(22deg); }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 40px 25px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .profile-img {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="profile-img">
+            <img src="QA.jpg" alt="Profile">
+        </div>
+        
+        <h1>Bùi Quỳnh Anh</h1>
+        <p class="position">Phòng Marketing 2</p>
+        
+        <div class="divider"></div>
+        
+        <div class="info">
+            <p>📧 <a href="mailto:Bbuiquynhanh2002@gmail.com">Bbuiquynhanh2002@gmail.com</a></p>
+            <p>📱 <a href="tel:+84869072400">+84 86 9072 400</a></p>
+        </div>
+
+        <button class="gift-btn" onclick="fireworks()">🎁 Tặng Quà</button>
+        
+        <div class="divider"></div>
+        
+        <div class="social-links">
+            <a href="https://www.facebook.com/btqaaa" target="_blank" class="social-btn fb">f</a>
+            <a href="https://zalo.me/0869072400" target="_blank" class="social-btn zalo">Z</a>
+        </div>
+
+        <div class="message-box">
+            <div class="message-header">💌 Gửi lời nhắn</div>
+            <form id="messageForm">
+                <label for="senderName">Tên người gửi</label>
+                <input type="text" id="senderName" name="senderName" placeholder="Tên dễ thương của bạn..." required>
+
+                <label for="senderMessage">Lời nhắn</label>
+                <textarea id="senderMessage" name="senderMessage" placeholder="Viết lời nhắn ấm áp..." required></textarea>
+
+                <button type="submit" class="send-btn">Gửi đi nào</button>
+                <div class="message-status"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function fireworks() {
+            const btn = document.querySelector('.gift-btn');
+            const rect = btn.getBoundingClientRect();
+            const startX = rect.left + rect.width / 2;
+            const startY = rect.top + rect.height / 2;
+            const colors = ['#ff6b6b', '#ff1744', '#feca57', '#ffeb3b', '#48dbfb', '#00bcd4', '#667eea', '#9c27b0', '#ff9ff3'];
+            const ribbonColors = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#667eea'];
+
+            // Create particles (pháo hoa)
+            for (let i = 0; i < 150; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = 8 + Math.random() * 16;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.left = startX + 'px';
+                particle.style.top = startY + 'px';
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.background = color;
+                particle.style.boxShadow = '0 0 ' + (size * 2) + 'px ' + color;
+                particle.style.zIndex = '99999';
+                
+                document.body.appendChild(particle);
+
+                const baseAngle = Math.PI * ((i / 150) - 0.5);
+                const angle = baseAngle + (Math.random() - 0.5) * 0.25;
+                const speed = 8 + Math.random() * 12;
+                let vx = Math.cos(angle) * speed;
+                let vy = -Math.sin(angle) * speed - 4;
+                
+                let x = startX;
+                let y = startY;
+                let life = 1;
+                let currentSize = size;
+
+                function animate() {
+                    x += vx;
+                    y += vy;
+                    vy += 0.15;
+                    life -= 0.008;
+                    currentSize -= 0.15;
+                    
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.opacity = life;
+                    particle.style.width = Math.max(1, currentSize) + 'px';
+                    particle.style.height = Math.max(1, currentSize) + 'px';
+
+                    if (life > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                }
+                animate();
+            }
+
+            // Create ribbons (ruy băng)
+            for (let i = 0; i < 20; i++) {
+                const ribbon = document.createElement('div');
+                ribbon.className = 'ribbon';
+                
+                const ribbonColor = ribbonColors[Math.floor(Math.random() * ribbonColors.length)];
+                const ribbonLength = 40 + Math.random() * 80;
+                const ribbonWidth = 4 + Math.random() * 6;
+                
+                ribbon.style.left = startX + 'px';
+                ribbon.style.top = startY + 'px';
+                ribbon.style.width = ribbonLength + 'px';
+                ribbon.style.height = ribbonWidth + 'px';
+                ribbon.style.background = `linear-gradient(90deg, ${ribbonColor}, transparent)`;
+                ribbon.style.transformOrigin = '0 50%';
+                
+                document.body.appendChild(ribbon);
+
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 6 + Math.random() * 10;
+                let vx = Math.cos(angle) * speed;
+                let vy = -Math.abs(Math.sin(angle) * speed) - 2;
+                let rotation = Math.random() * 360;
+                let rotationSpeed = 10 + Math.random() * 20;
+                
+                let x = startX;
+                let y = startY;
+                let life = 1;
+
+                function animateRibbon() {
+                    x += vx;
+                    y += vy;
+                    vy += 0.12;
+                    vx *= 0.98;
+                    rotation += rotationSpeed;
+                    life -= 0.006;
+                    
+                    ribbon.style.left = x + 'px';
+                    ribbon.style.top = y + 'px';
+                    ribbon.style.opacity = life;
+                    ribbon.style.transform = `rotate(${rotation}deg)`;
+
+                    if (life > 0) {
+                        requestAnimationFrame(animateRibbon);
+                    } else {
+                        ribbon.remove();
+                    }
+                }
+                animateRibbon();
+            }
+        }
+
+        function createButterflies() {
+            const colors = [
+                ['#ff9ff3', '#feca57'],
+                ['#48dbfb', '#5f27cd'],
+                ['#ff6b6b', '#ff9f43'],
+                ['#00d2d3', '#54a0ff'],
+                ['#f368e0', '#ff6b6b']
+            ];
+
+            for (let i = 0; i < 6; i++) {
+                const butterfly = document.createElement('div');
+                butterfly.className = 'butterfly';
+
+                const leftWing = document.createElement('div');
+                leftWing.className = 'wing wing-left';
+                const rightWing = document.createElement('div');
+                rightWing.className = 'wing wing-right';
+                const body = document.createElement('div');
+                body.className = 'body';
+
+                const colorPair = colors[i % colors.length];
+                leftWing.style.background = `radial-gradient(circle at 30% 30%, ${colorPair[0]} 0%, ${colorPair[1]} 60%, transparent 90%)`;
+                rightWing.style.background = `radial-gradient(circle at 70% 30%, ${colorPair[1]} 0%, ${colorPair[0]} 60%, transparent 90%)`;
+
+                butterfly.appendChild(leftWing);
+                butterfly.appendChild(rightWing);
+                butterfly.appendChild(body);
+                document.body.appendChild(butterfly);
+
+                let x = Math.random() * window.innerWidth;
+                let y = Math.random() * window.innerHeight;
+                let angle = Math.random() * Math.PI * 2;
+                let speed = 0.8 + Math.random() * 0.9;
+                let wobble = Math.random() * 0.04 + 0.02;
+                let drift = Math.random() * 0.04 - 0.02;
+                let scale = 0.8 + Math.random() * 0.4;
+                butterfly.style.transform = `translate(-50%, -50%) scale(${scale})`;
+
+                function animateButterfly() {
+                    x += Math.cos(angle) * speed;
+                    y += Math.sin(angle) * speed;
+                    angle += drift;
+                    y += Math.sin(x * 0.01) * wobble * 15;
+                    x += Math.cos(y * 0.01) * wobble * 10;
+
+                    if (x < -60) x = window.innerWidth + 60;
+                    if (x > window.innerWidth + 60) x = -60;
+                    if (y < 40) y = 40;
+                    if (y > window.innerHeight - 40) y = window.innerHeight - 40;
+
+                    butterfly.style.left = x + 'px';
+                    butterfly.style.top = y + 'px';
+                    butterfly.style.transform = `translate(-50%, -50%) scale(${scale}) rotate(${angle * 20}deg)`;
+
+                    requestAnimationFrame(animateButterfly);
+                }
+
+                animateButterfly();
+            }
+        }
+
+        function handleGuestMessage() {
+            const form = document.getElementById('messageForm');
+            const status = document.querySelector('.message-status');
+            form.addEventListener('submit', async function (event) {
+                event.preventDefault();
+                const name = document.getElementById('senderName').value.trim();
+                const message = document.getElementById('senderMessage').value.trim();
+                if (!name || !message) {
+                    status.textContent = 'Vui lòng nhập tên và lời nhắn nhé.';
+                    status.className = 'message-status error';
+                    return;
+                }
+
+                status.textContent = 'Đang gửi tin nhắn đến Telegram...';
+                status.className = 'message-status';
+
+                try {
+                    const response = await fetch('/send-message', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, message })
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        status.textContent = `Đã gửi thành công! Cám ơn ${name} 😊`;
+                        status.className = 'message-status success';
+                        form.reset();
+                    } else {
+                        status.textContent = 'Gửi thất bại. Bạn thử lại nhé.';
+                        status.className = 'message-status error';
+                    }
+                } catch (error) {
+                    status.textContent = 'Lỗi kết nối. Vui lòng thử lại sau.';
+                    status.className = 'message-status error';
+                }
+            });
+        }
+
+        function initCuteCursor() {
+            const cursor = document.createElement('div');
+            cursor.className = 'custom-cursor';
+            document.body.appendChild(cursor);
+
+            function createHeart(x, y) {
+                const heart = document.createElement('div');
+                heart.className = 'cursor-heart';
+                heart.style.left = x + 'px';
+                heart.style.top = y + 'px';
+                document.body.appendChild(heart);
+
+                const offsetX = (Math.random() - 0.5) * 24;
+                const offsetY = -28 - Math.random() * 12;
+                const duration = 700 + Math.random() * 200;
+
+                heart.animate([
+                    { transform: `translate(-50%, -50%) translate(0px, 0px) rotate(45deg)`, opacity: 0.95 },
+                    { transform: `translate(-50%, -50%) translate(${offsetX}px, ${offsetY}px) rotate(45deg)`, opacity: 0 }
+                ], {
+                    duration,
+                    easing: 'ease-out'
+                });
+
+                setTimeout(() => heart.remove(), duration);
+            }
+
+            window.addEventListener('mousemove', (event) => {
+                cursor.style.left = event.clientX + 'px';
+                cursor.style.top = event.clientY + 'px';
+                if (Math.random() < 0.15) {
+                    createHeart(event.clientX, event.clientY);
+                }
+            });
+
+            window.addEventListener('mousedown', () => cursor.classList.add('active'));
+            window.addEventListener('mouseup', () => cursor.classList.remove('active'));
+            window.addEventListener('mouseleave', () => cursor.style.opacity = '0');
+            window.addEventListener('mouseenter', () => cursor.style.opacity = '1');
+
+            const buttons = document.querySelectorAll('button, .social-btn, input, textarea');
+            buttons.forEach(el => {
+                el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+                el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+            });
+        }
+
+        window.addEventListener('load', function () {
+            createButterflies();
+            handleGuestMessage();
+            initCuteCursor();
+        });
+    </script>
+</body>
+</html>
